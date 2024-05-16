@@ -73,11 +73,65 @@ const Page = () => {
                   ]}
                   label={
                     <Typography.Text strong style={{ fontSize: 16 }}>
+                      Email
+                    </Typography.Text>
+                  }
+                >
+                  <Input size="large" placeholder="Email" />
+                </Form.Item>
+              </Col>
+              <Col xs={23} sm={23} md={11} lg={11} xl={11} xxl={11}>
+                <Form.Item
+                  name="username"
+                  rules={[
+                    {
+                      required: true,
+                      message: "this field is mendatory!",
+                    },
+                  ]}
+                  label={
+                    <Typography.Text strong style={{ fontSize: 16 }}>
                       User Name
                     </Typography.Text>
                   }
                 >
                   <Input size="large" placeholder="User Name" />
+                </Form.Item>
+              </Col>
+              <Col xs={23} sm={23} md={11} lg={11} xl={11} xxl={11}>
+                <Form.Item
+                  name="username"
+                  rules={[
+                    {
+                      required: true,
+                      message: "this field is mendatory!",
+                    },
+                  ]}
+                  label={
+                    <Typography.Text strong style={{ fontSize: 16 }}>
+                      First Name
+                    </Typography.Text>
+                  }
+                >
+                  <Input size="large" placeholder="First Name" />
+                </Form.Item>
+              </Col>
+              <Col xs={23} sm={23} md={11} lg={11} xl={11} xxl={11}>
+                <Form.Item
+                  name="username"
+                  rules={[
+                    {
+                      required: true,
+                      message: "this field is mendatory!",
+                    },
+                  ]}
+                  label={
+                    <Typography.Text strong style={{ fontSize: 16 }}>
+                      Last Name
+                    </Typography.Text>
+                  }
+                >
+                  <Input size="large" placeholder="Last Name" />
                 </Form.Item>
               </Col>
               <Col xs={23} sm={23} md={11} lg={11} xl={11} xxl={11}>
@@ -128,7 +182,7 @@ const Page = () => {
                         label: "Admin",
                         value: 2,
                       },
-                      { label: "Member", value: 3 },
+                      { label: "User", value: 3 },
                     ]}
                   />
                 </Form.Item>

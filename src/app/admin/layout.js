@@ -75,13 +75,27 @@ const AdminLayout = (props) => {
                 null,
                 { marginBottom: "30px" }
               ),
-              // getItem(
-              //   "Forms",
-              //   "/admin/forms",
-              //   <AiFillFileText size={collapsed ? 16 : 24} />,
-              //   null,
-              //   { marginBottom: "30px" }
-              // ),
+              getItem(
+                "Forms",
+                "/admin/forms",
+                <AiFillFileText size={collapsed ? 16 : 24} />,
+                null,
+                { marginBottom: "30px" }
+              ),
+              getItem(
+                "Dispute Center",
+                "/admin/dispute",
+                <AiFillFileText size={collapsed ? 16 : 24} />,
+                null,
+                { marginBottom: "30px" }
+              ),
+              getItem(
+                "Order Cancel",
+                "/admin/",
+                <AiFillFileText size={collapsed ? 16 : 24} />,
+                null,
+                { marginBottom: "30px" }
+              ),
             ]}
           />
 

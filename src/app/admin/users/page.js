@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { Row, Button, Typography, Table, message, Flex } from "antd";
 import { useRouter } from "next/navigation";
-import { AiTwotoneEdit, AiTwotoneDelete } from "react-icons/ai";
+import { AiTwotoneEdit, AiTwotoneDelete, AiOutlineRight } from "react-icons/ai";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import apiRequest from "@/context/apiRequest";
 import moment from 'moment';
@@ -18,11 +18,10 @@ const Page = () => {
         process.env.NEXT_PUBLIC_URL,
         {
           method: "get",
-          url: `users`,
+          url: `usersByAdmin`,
         },
         router
       );
-
       return response;
     },
   });
@@ -30,7 +29,7 @@ const Page = () => {
     mutationFn: async (e) => {
       const response = await apiRequest(process.env.NEXT_PUBLIC_URL, {
         method: "delete",
-        url: `user?id=${e}`,
+        url: `user?user_id=${e}`,
       });
 
       return response;
@@ -45,6 +44,7 @@ const Page = () => {
     },
   });
   const handleDelete = async (e) => {
+    console.log(e)
     await delUserMutation.mutate(e);
   };
   const columns = [
@@ -105,6 +105,7 @@ const Page = () => {
               icon={<AiTwotoneEdit style={{ paddingBottom: 4 }} size={28} />}
               size="large"
             /> */}
+            
 
             <Button
               htmlType="button"
@@ -118,9 +119,17 @@ const Page = () => {
                 />
               }
               onClick={() => {
-                handleDelete(e.id);
+                handleDelete(e.user_id);
               }}
               size="large"
+            />
+            <Button
+              htmlType="button"
+              style={{ marginLeft: 5 }}
+              type="dashed"
+              icon={<AiOutlineRight style={{ paddingBottom: 4 }} size={28} />}
+              size="large"
+              onClick={() => router.push(`/admin/users/user/${e.user_id}`)}
             />
           </div>
         ),

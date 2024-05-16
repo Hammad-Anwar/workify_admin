@@ -1,6 +1,6 @@
 "use client";
 import apiRequest from "@/context/apiRequest";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Button,
   Flex,
@@ -19,7 +19,7 @@ import React, { useEffect, useState } from "react";
 import { FcAddRow, FcDeleteRow } from "react-icons/fc";
 const Page = () => {
   const [form] = Form.useForm();
-  const router = useRouter()
+  const router = useRouter();
   const [userId, setUserId] = useState();
   const [inputList, setInputList] = useState([
     {
@@ -31,13 +31,17 @@ const Page = () => {
       required: true,
     },
   ]);
+  const queryClient = useQueryClient();
+  const userData = queryClient.getQueryData(['user']);
+  console.log("user Data", userData?.data?.user_id)
   useEffect(() => {
     const fetchUserId = async () => {
       const storage = await localStorage.getItem("@admin");
-      setUserId(JSON.parse(storage).id);
+      setUserId(JSON.parse(storage).user_id);
     };
     fetchUserId();
   }, []);
+  // console.log("userId", userId);
   const handleAddClick = () => {
     setInputList([
       ...inputList,
@@ -81,7 +85,6 @@ const Page = () => {
         url: `form`,
         data,
       });
-
       return response;
     },
     onSuccess: async (e) => {
@@ -96,10 +99,10 @@ const Page = () => {
   const onSubmit = async (e) => {
     const data = {
       title: e.title,
-      user_id:userId,
+      user_id: userData?.data?.user_id,
       questions: inputList,
     };
-    await addFormMutation.mutate(data)
+    await addFormMutation.mutate(data);
   };
 
   return (
@@ -174,7 +177,11 @@ const Page = () => {
                         optionType="button"
                         buttonStyle="solid"
                         onChange={(e) =>
-                          handleInputChange(e.target.value, i, "question_type_id")
+                          handleInputChange(
+                            e.target.value,
+                            i,
+                            "question_type_id"
+                          )
                         }
                       />
                     </Form.Item>

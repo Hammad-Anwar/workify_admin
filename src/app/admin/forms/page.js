@@ -24,6 +24,7 @@ const Page = () => {
       return response;
     },
   });
+  console.log("first", formData);
 
   const delFormMutation = useMutation({
     mutationFn: async (e) => {
@@ -63,26 +64,33 @@ const Page = () => {
     },
   });
   const handleLive = async (e) => {
-    await liveMutation.mutate(e)
-  }
+    await liveMutation.mutate(e);
+  };
   const handleDelete = async (e) => {
     await delFormMutation.mutate(e);
   };
   const columns = [
     {
+      title: "User Name",
+      dataIndex: "",
+      key: 1,
+      render: (e) => 
+        e.user?.user_name,
+    },
+    {
       title: "title",
       dataIndex: "title",
-      key: "title",
+      key: 2,
     },
     {
       title: "Created At",
       dataIndex: "created_at",
-      key: "created_at",
+      key: 3,
     },
     {
       title: "Responses",
       dataIndex: "",
-      key: 1,
+      key: 4,
       render: (e) => (
         <div>
           <Button
@@ -100,7 +108,7 @@ const Page = () => {
     {
       title: "Status",
       dataIndex: "",
-      key: 1,
+      key: 5,
       render: (e) => (
         <div>
           <Button
@@ -112,7 +120,7 @@ const Page = () => {
             }}
             type="dashed"
             size="large"
-            onClick={() => handleLive({id:e.id, live:!e.live})}
+            onClick={() => handleLive({ id: e.id, live: !e.live })}
           >
             {e.live === true ? "Live" : "Not Live"}
           </Button>
@@ -122,7 +130,7 @@ const Page = () => {
     {
       title: "Action",
       dataIndex: "",
-      key: 2,
+      key: 6,
       render: (e) => (
         <div>
           <Button
@@ -182,13 +190,13 @@ const Page = () => {
           Manage Forms
         </Typography.Title>
 
-        <Button
+        {/* <Button
           size="large"
           type="primary"
           onClick={() => router.push("/admin/forms/add-form")}
         >
           Add New Form
-        </Button>
+        </Button> */}
       </Row>
       <Row>
         <Table
