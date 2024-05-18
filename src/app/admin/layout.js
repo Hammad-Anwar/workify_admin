@@ -84,14 +84,14 @@ const AdminLayout = (props) => {
               ),
               getItem(
                 "Dispute Center",
-                "/admin/dispute",
+                "/admin/disputes",
                 <AiFillFileText size={collapsed ? 16 : 24} />,
                 null,
                 { marginBottom: "30px" }
               ),
               getItem(
                 "Order Cancel",
-                "/admin/",
+                "/admin/orders",
                 <AiFillFileText size={collapsed ? 16 : 24} />,
                 null,
                 { marginBottom: "30px" }
