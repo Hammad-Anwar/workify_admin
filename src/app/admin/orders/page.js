@@ -1,6 +1,15 @@
 "use client";
 import React, { useState } from "react";
-import { Row, Button, Typography, Table, message, Flex } from "antd";
+import {
+  Row,
+  Button,
+  Typography,
+  Table,
+  message,
+  Flex,
+  Space,
+  Radio,
+} from "antd";
 import { useRouter } from "next/navigation";
 import { AiTwotoneEdit, AiTwotoneDelete, AiOutlineRight } from "react-icons/ai";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -9,7 +18,8 @@ import moment from "moment";
 
 const Page = () => {
   const router = useRouter();
-  const disputeData = useQuery({
+  const [position, setPosition] = useState("all");
+  const contractData = useQuery({
     queryKey: ["contracts"],
     queryFn: async () => {
       const response = await apiRequest(
@@ -23,30 +33,25 @@ const Page = () => {
       return response;
     },
   });
-  console.log("cont", disputeData)
-  const delDisputeMutation = useMutation({
-    mutationFn: async (e) => {
-      const response = await apiRequest(process.env.NEXT_PUBLIC_URL, {
-        method: "delete",
-        url: `dispute?dispute_id=${e}`,
-      });
-
+  const cancelContractData = useQuery({
+    queryKey: ["cancelContract"],
+    queryFn: async () => {
+      const response = await apiRequest(
+        process.env.NEXT_PUBLIC_URL,
+        {
+          method: "get",
+          url: `cancelContracts`,
+        },
+        router
+      );
       return response;
     },
-    onSuccess: async (e) => {
-      if (e.status === 200) {
-        disputeData.refetch();
-        message.success(e.message);
-      } else {
-        message.error(e.message);
-      }
-    },
   });
-  const liveMutation = useMutation({
+  const cancelStatusMutation = useMutation({
     mutationFn: async (e) => {
       const response = await apiRequest(process.env.NEXT_PUBLIC_URL, {
         method: "put",
-        url: `disputeStatus`,
+        url: `updateContractStatus`,
         data: e,
       });
 
@@ -55,71 +60,111 @@ const Page = () => {
     onSuccess: async (e) => {
       if (e.status === 200) {
         message.success(e.message);
-        formData.refetch();
+        cancelContractData.refetch();
       } else {
         message.error(e.message);
       }
     },
   });
-  const handleLive = async (e) => {
-    await liveMutation.mutate(e);
+  const handleCancelStatus = async (e) => {
+    await cancelStatusMutation.mutate(e);
   };
-  const handleDelete = async (e) => {
-    await delDisputeMutation.mutate(e);
-  };
-  const columns = [
+  const allColumns = [
     {
-      title: "User Name",
+      title: "Job Post User",
       dataIndex: "",
       key: 1,
-      render: (e) => e.user_account?.user_name,
+      render: (e) => (
+        <>
+          {e.proposal?.job?.freelancer == null
+            ? `${e.proposal?.job?.client?.user_account?.first_name} ${e.proposal?.job?.client?.user_account?.last_name}`
+            : `${e.proposal?.job?.freelancer?.user_account?.first_name} ${e.proposal?.job?.freelancer?.user_account?.last_name}`}
+        </>
+      ),
     },
     {
-      title: "Complain Title",
-      dataIndex: "contract_id",
+      title: "Job Work User",
+      dataIndex: "",
       key: 2,
+      render: (e) =>
+        `${e.proposal?.user_account?.first_name} ${e.proposal?.user_account?.last_name}`,
     },
     {
-      title: "Complain Message",
-      dataIndex: "proposal_id",
+      title: "Proposal Description",
+      dataIndex: "",
       key: 3,
+      render: (e) => e.proposal?.description,
+    },
+    {
+      title: "Revision",
+      dataIndex: "",
+      key: 4,
+      render: (e) => e.proposal?.revisions,
+    },
+    {
+      title: "Work Duration",
+      dataIndex: "",
+      key: 5,
+      render: (e) => e.proposal?.duration,
+    },
+    {
+      title: "Amount",
+      dataIndex: "",
+      key: 5,
+      render: (e) => `$${e.proposal?.payment?.payment_amount}`,
     },
     {
       title: "Status",
-      dataIndex: "contract_status",
-      key: 4,
-    //   render: (e) => (
-    //     <div>
-    //       <Button
-    //         htmlType="button"
-    //         style={{
-    //           marginLeft: 5,
-    //           color: e.status === 'active' ? "green" : "red",
-    //           backgroundColor: e.status === 'active' ? "lightgreen" : "#ffcccb",
-    //         }}
-    //         type="dashed"
-    //         size="large"
-    //         onClick={() => handleLive({ id: e.dispute_id, status: e.status === 'active' ? "closed" : "active" })}
-    //       >
-    //         {e.status === 'active' ? "Active" : "Closed"}
-    //       </Button>
-    //     </div>
-    //   ),
-    },
-
-    {
-      title: "Created At",
-      dataIndex: "updated_at",
-      key: 5,
-      render: (updated_at) => moment(updated_at).format("YYYY-MM-DD, h:mma"),
-    },
-    {
-      title: "Action",
       dataIndex: "",
       key: 6,
       render: (e) => (
         <div>
           <Button
+            htmlType="button"
+            style={{
+              // marginLeft: 5,
+              color:
+                e.contract_status === "complete"
+                  ? "lightgreen"
+                  : e.contract_status === "working"
+                  ? "#707003"
+                  : "red",
+              backgroundColor:
+                e.contract_status === "complete"
+                  ? "lightgreen"
+                  : e.contract_status === "working"
+                  ? "#fcfcbb"
+                  : "#ffcccb",
+              textTransform: "capitalize",
+            }}
+            type="dashed"
+            size="large"
+            // onClick={() =>
+            //   handleLive({
+            //     id: e.dispute_id,
+            //     status: e.status === "active" ? "closed" : "active",
+            //   })
+            // }
+          >
+            {e.contract_status}
+          </Button>
+        </div>
+      ),
+    },
+
+    {
+      title: "Created At",
+      dataIndex: "updated_at",
+      key: 7,
+      render: (updated_at) => moment(updated_at).format("YYYY-MM-DD, h:mma"),
+    },
+    {
+      title: "Action",
+      dataIndex: "",
+      key: 8,
+      render: (e) => (
+        <div>
+          {/* <Button
             htmlType="button"
             style={{ marginLeft: 5 }}
             type="dashed"
@@ -134,7 +179,7 @@ const Page = () => {
             //   handleDelete(e.dispute_id);
             // }}
             size="large"
-          />
+          /> */}
           <Button
             htmlType="button"
             style={{ marginLeft: 5 }}
@@ -149,29 +194,171 @@ const Page = () => {
       ),
     },
   ];
+  const cancelColumns = [
+    {
+      title: "Job Post User",
+      dataIndex: "",
+      key: 1,
+      render: (e) => (
+        <>
+          {e.proposal?.job?.freelancer == null
+            ? `${e.proposal?.job?.client?.user_account?.first_name} ${e.proposal?.job?.client?.user_account?.last_name}`
+            : `${e.proposal?.job?.freelancer?.user_account?.first_name} ${e.proposal?.job?.freelancer?.user_account?.last_name}`}
+        </>
+      ),
+    },
+    {
+      title: "Job Work User",
+      dataIndex: "",
+      key: 2,
+      render: (e) =>
+        `${e.proposal?.user_account?.first_name} ${e.proposal?.user_account?.last_name}`,
+    },
+    {
+      title: "Cancel Reason",
+      dataIndex: "",
+      key: 3,
+      render: (e) => e.cancel_contract[0]?.message,
+    },
+
+    {
+      title: "Work Duration",
+      dataIndex: "",
+      key: 4,
+      render: (e) => e.proposal?.duration,
+    },
+
+    {
+      title: "Status",
+      dataIndex: "",
+      key: 5,
+      render: (e) => (
+        <div>
+          <Button
+            htmlType="button"
+            style={{
+              color: e.contract_status === "cancel request" ? "#707003" : "red",
+              backgroundColor:
+                e.contract_status === "cancel request" ? "#fcfcbb" : "#ffcccb",
+              textTransform: "capitalize",
+            }}
+            type="dashed"
+            size="large"
+            onClick={() =>
+              handleCancelStatus({
+                id: e.contract_id,
+                status:
+                  e.contract_status === "cancel request"
+                    ? "order cancel"
+                    : "cancel request",
+              })
+            }
+          >
+            {e.contract_status}
+          </Button>
+        </div>
+      ),
+    },
+
+    {
+      title: "Created At",
+      dataIndex: "updated_at",
+      key: 7,
+      render: (updated_at) => moment(updated_at).format("YYYY-MM-DD, h:mma"),
+    },
+    {
+      title: "Action",
+      dataIndex: "",
+      key: 8,
+      render: (e) => (
+        <div>
+          <Button
+            htmlType="button"
+            style={{ marginLeft: 5 }}
+            type="dashed"
+            icon={<AiOutlineRight style={{ paddingBottom: 4 }} size={28} />}
+            size="large"
+            onClick={() =>
+              router.push(`/admin/orders/cancel-order/${e.contract_id}`)
+            }
+          />
+        </div>
+      ),
+    },
+  ];
   return (
     <div>
       <Row
         justify="space-between"
         align="middle"
-        style={{ marginBlock: "3rem" }}
+        style={{ marginBlock: "2rem" }}
       >
-        <Typography.Title style={{ marginBottom: 0 }}>
+        <Typography.Title style={{ marginBottom: 0, color: "#212135" }}>
           Manage Orders
         </Typography.Title>
       </Row>
+      <Space>
+        <Radio.Group
+          value={position}
+          onChange={(e) => setPosition(e.target.value)}
+          style={{ marginBottom: 10 }}
+        >
+          <Radio.Button
+            style={{
+              color: position === "all" ? "#fff" : "inherit",
+              backgroundColor: position === "all" ? "#212135" : "inherit",
+            }}
+            value="all"
+          >
+            All Orders
+          </Radio.Button>
+          <Radio.Button
+            style={{
+              color: position === "cancel" ? "#fff" : "inherit",
+              backgroundColor: position === "cancel" ? "#212135" : "inherit",
+            }}
+            value="cancel"
+          >
+            Cancel Request
+          </Radio.Button>
+          <Radio.Button
+            style={{
+              color: position === "notDelivered" ? "#fff" : "inherit",
+              backgroundColor:
+                position === "notDelivered" ? "#212135" : "inherit",
+            }}
+            value="notDelivered"
+          >
+            Not Delivered
+          </Radio.Button>
+        </Radio.Group>
+      </Space>
       <Row>
-        <Table
-          style={{ width: "100%" }}
-          columns={columns}
-          dataSource={disputeData?.data?.data}
-          size="middle"
-          scroll={{ x: true }}
-          loading={disputeData.isLoading}
-          onChange={(e) => {
-            setPageSize(e.pageSize), setOffset(e.current);
-          }}
-        />
+        {position === "all" ? (
+          <Table
+            style={{ width: "100%" }}
+            columns={allColumns}
+            dataSource={contractData?.data?.data}
+            size="middle"
+            scroll={{ x: true }}
+            loading={contractData.isLoading}
+            onChange={(e) => {
+              setPageSize(e.pageSize), setOffset(e.current);
+            }}
+          />
+        ) : (
+          <Table
+            style={{ width: "100%" }}
+            columns={cancelColumns}
+            dataSource={cancelContractData?.data?.data}
+            size="middle"
+            scroll={{ x: true }}
+            loading={cancelContractData.isLoading}
+            onChange={(e) => {
+              setPageSize(e.pageSize), setOffset(e.current);
+            }}
+          />
+        )}
       </Row>
     </div>
   );

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { AiTwotoneEdit, AiTwotoneDelete, AiOutlineRight } from "react-icons/ai";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import apiRequest from "@/context/apiRequest";
-import moment from 'moment';
+import moment from "moment";
 
 const Page = () => {
   const router = useRouter();
@@ -44,7 +44,7 @@ const Page = () => {
     },
   });
   const handleDelete = async (e) => {
-    console.log(e)
+    console.log(e);
     await delUserMutation.mutate(e);
   };
   const columns = [
@@ -80,16 +80,28 @@ const Page = () => {
       render: (e) => e.role?.name,
     },
     {
-      title: "Created At",
-      dataIndex: "created_at",
+      title: "Status",
+      dataIndex: "",
       key: 7,
-      render: (created_at) => moment(created_at).format('YYYY-MM-DD, h:mma')
+      render: (e) => (
+        <div
+          style={{
+            color: e.status === "unverified" ? "grey" : "#1677ff",
+            backgroundColor: e.status === "unverified" ? "lightgrey" : "#cae2fc",
+            textTransform: "capitalize",
+            padding: 5,
+            borderRadius: 6
+          }}
+        >
+          {e.status}
+        </div>
+      ),
     },
     {
-      title: "Updated At",
-      dataIndex: "updated_at",
+      title: "Created At",
+      dataIndex: "created_at",
       key: 8,
-      render: (updated_at) => moment(updated_at).format('YYYY-MM-DD, h:mma')
+      render: (created_at) => moment(created_at).format("YYYY-MM-DD, h:mma"),
     },
     {
       title: "Action",
@@ -105,7 +117,6 @@ const Page = () => {
               icon={<AiTwotoneEdit style={{ paddingBottom: 4 }} size={28} />}
               size="large"
             /> */}
-            
 
             <Button
               htmlType="button"

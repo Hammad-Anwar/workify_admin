@@ -39,6 +39,7 @@ const FmCardResponse = ({ data, form }) => {
           size="large"
           placeholder="Short Answer"
           defaultValue={data.responses[0]?.answer}
+          disabled
         />
       </Form.Item>
       {data.required === false ? (
@@ -71,6 +72,7 @@ const FmCardResponse = ({ data, form }) => {
           size="large"
           placeholder="Long Answer"
           defaultValue={data.responses[0]?.answer}
+          disabled
         />
       </Form.Item>
       {data.required === false ? (

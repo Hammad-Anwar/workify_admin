@@ -4,14 +4,12 @@ import { Row, Button, Typography, Table, message, Flex, Form } from "antd";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import data from "@/data/response";
 import { AiTwotoneLeftCircle } from "react-icons/ai";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import apiRequest from "@/context/apiRequest";
 import FmCardResponse from "@/components/FmCardResponse";
 const Page = () => {
   const router = useRouter();
   const params = useParams();
-  const [pageSize, setPageSize] = useState(10);
-  const [offset, setOffset] = useState(1);
   const responsesFormData = useQuery({
     queryKey: ["responseForm", params.id],
     queryFn: async () => {
@@ -23,7 +21,29 @@ const Page = () => {
     },
     enabled: params.id ? true : false,
   });
-  console.log("ApI data", responsesFormData);
+  console.log("first", responsesFormData?.data?.data?.user_id);
+  const userStatusMutation = useMutation({
+    mutationFn: async (e) => {
+      const response = await apiRequest(process.env.NEXT_PUBLIC_URL, {
+        method: "put",
+        url: `updateUserStatus`,
+        data: e,
+      });
+
+      return response;
+    },
+    onSuccess: async (e) => {
+      if (e.status === 200) {
+        message.success(e.message);
+        responsesFormData.refetch();
+      } else {
+        message.error(e.message);
+      }
+    },
+  });
+  const handleStatus = async (e) => {
+    await userStatusMutation.mutate(e);
+  };
   // const columns = [
   //     responsesFormData?.data?.data?.responses.map((response) => ({
   //     title: response?.question.question,
@@ -89,6 +109,21 @@ const Page = () => {
             Responses
           </Typography.Title>
         </Flex>
+        <Button
+          size="large"
+          type="primary"
+          onClick={() =>
+            handleStatus({
+              id: parseInt(responsesFormData?.data?.data?.user_id),
+              status: "verified",
+            })
+          }
+          disabled={responsesFormData?.data?.data?.user?.status === "verified"}
+        >
+          {responsesFormData?.data?.data?.user?.status === "verified"
+            ? `Already Verified`
+            : "Verified Account"}
+        </Button>
         {/* <CSVLink
           data={transformedData?.rows}
           headers={transformedData?.headers}
