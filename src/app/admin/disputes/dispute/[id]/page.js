@@ -119,12 +119,21 @@ const Page = () => {
         <Col span={24} align="middle">
           <Row justify={"space-between"}>
             <Col span={8}>
-              <Image
-                src={"/assets/images/empty.jpg"}
-                width={250}
-                height={250}
-                style={{ borderRadius: 12 }}
-              />
+              {disputeData?.data?.data?.complain_img ? (
+                <Image
+                  src={disputeData?.data?.data?.complain_img}
+                  width={250}
+                  height={250}
+                  style={{ borderRadius: 12 }}
+                />
+              ) : (
+                <Image
+                  src={"/assets/images/empty.jpg"}
+                  width={250}
+                  height={250}
+                  style={{ borderRadius: 12 }}
+                />
+              )}
               <Row style={{ marginTop: 5 }}>
                 <Typography.Text strong="bold" style={{ marginRight: 5 }}>
                   Complain Detail:{" "}
@@ -134,14 +143,26 @@ const Page = () => {
                 </Typography.Text>
               </Row>
             </Col>
-            <Col span={16} style={{ border: "2px dashed #d2d2d2", paddingTop: 10 }}>
+            <Col
+              span={16}
+              style={{ border: "2px dashed #d2d2d2", paddingTop: 10 }}
+            >
               <Row align={"middle"} style={{ marginLeft: 10 }}>
-                <Image
-                  src={"/assets/images/empty.jpg"}
-                  width={40}
-                  height={40}
-                  style={{ borderRadius: 20 }}
-                />
+                {disputeData?.data?.data?.user_account?.image ? (
+                  <Image
+                    src={disputeData?.data?.data?.user_account?.image}
+                    width={40}
+                    height={40}
+                    style={{ borderRadius: 20 }}
+                  />
+                ) : (
+                  <Image
+                    src={"/assets/images/empty.jpg"}
+                    width={40}
+                    height={40}
+                    style={{ borderRadius: 20 }}
+                  />
+                )}
                 <Typography.Text strong={500} style={{ marginLeft: 6 }}>
                   {disputeData?.data?.data?.user_account?.first_name}{" "}
                   {disputeData?.data?.data?.user_account?.last_name}
@@ -173,6 +194,7 @@ const Page = () => {
                                 }
                               : {
                                   display: "flex",
+                                  flexDirection: 'column',
                                   justifyContent: "flex-start",
                                   width: "100%",
                                 }
@@ -223,6 +245,49 @@ const Page = () => {
                               )}
                             </p>
                           </div>
+                          {data.image === null ? null : (
+                            <div
+                              style={{
+                                width: "60%",
+                                marginTop: "10px",
+                                background: "#fff",
+                                padding: "5px 20px",
+                                borderRadius: "12px",
+                              }}
+                            >
+                              <p
+                                style={{
+                                  textAlign: "left",
+                                  fontSize: 12,
+                                  margin: "5px 0 0 0",
+                                  fontWeight: "500",
+                                  color: "blue",
+                                }}
+                              >
+                                {data.useraccount_id === userId
+                                  ? ""
+                                  : `${disputeData?.data?.data?.user_account?.first_name} ${disputeData?.data?.data?.user_account?.last_name}`}
+                              </p>
+                              <Image
+                                src={data?.image}
+                                width={120}
+                                height={120}
+                                style={{ borderRadius: 12, marginTop: 3 }}
+                              />
+                              <p
+                                style={{
+                                  textAlign: "right",
+                                  fontSize: 12,
+                                  margin: "5px 0 0 0",
+                                  color: "gray",
+                                }}
+                              >
+                                {moment(data.created_at).format(
+                                  "h:mma, DD-MM-YY"
+                                )}
+                              </p>
+                            </div>
+                          )}
                         </div>
                       )
                     )}

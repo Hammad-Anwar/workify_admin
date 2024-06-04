@@ -45,7 +45,9 @@ const Page = () => {
     },
     onSuccess: async (e) => {
       if (e.status === 200) {
-        await localStorage.setItem("@admin", JSON.stringify(e.data.user));
+        console.log("firstee", e.data.user.user_account);
+
+        await localStorage.setItem("@admin", JSON.stringify(e.data.user?.user_account));
         await localStorage.setItem("@auth_token", e.data.token);
         router.push("/admin/users");
       } else {

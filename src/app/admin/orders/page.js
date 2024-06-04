@@ -125,7 +125,7 @@ const Page = () => {
               // marginLeft: 5,
               color:
                 e.contract_status === "complete"
-                  ? "lightgreen"
+                  ? "green"
                   : e.contract_status === "working"
                   ? "#707003"
                   : "red",

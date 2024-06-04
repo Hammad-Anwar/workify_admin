@@ -123,7 +123,7 @@ const Page = () => {
             >
               <Row align={"middle"} style={{ marginLeft: 10 }}>
                 <Image
-                  src={"/assets/images/empty.jpg"}
+                  src={contractData?.data?.data?.cancel_contract[0]?.user_account?.image}
                   width={40}
                   height={40}
                   style={{ borderRadius: 20 }}
@@ -159,6 +159,7 @@ const Page = () => {
                                 }
                               : {
                                   display: "flex",
+                                  flexDirection:'column',
                                   justifyContent: "flex-start",
                                   width: "100%",
                                 }
@@ -209,6 +210,49 @@ const Page = () => {
                               )}
                             </p>
                           </div>
+                          {data.image === null ? null : (
+                            <div
+                              style={{
+                                width: "60%",
+                                marginTop: "10px",
+                                background: "#fff",
+                                padding: "5px 20px",
+                                borderRadius: "12px",
+                              }}
+                            >
+                              <p
+                                style={{
+                                  textAlign: "left",
+                                  fontSize: 12,
+                                  margin: "5px 0 0 0",
+                                  fontWeight: "500",
+                                  color: "blue",
+                                }}
+                              >
+                                {data.user_id === userId
+                                  ? ""
+                                  : `${contractData?.data?.data?.cancel_contract[0]?.user_account?.first_name} ${contractData?.data?.data?.cancel_contract[0]?.user_account?.last_name}`}
+                              </p>
+                              <Image
+                                src={data?.image}
+                                width={120}
+                                height={120}
+                                style={{ borderRadius: 12, marginTop: 3 }}
+                              />
+                              <p
+                                style={{
+                                  textAlign: "right",
+                                  fontSize: 12,
+                                  margin: "5px 0 0 0",
+                                  color: "gray",
+                                }}
+                              >
+                                {moment(data.created_at).format(
+                                  "h:mma, DD-MM-YY"
+                                )}
+                              </p>
+                            </div>
+                          )}
                         </div>
                       )
                     )}
@@ -241,6 +285,7 @@ const Page = () => {
                   type="primary"
                   style={{ fontSize: 16, fontWeight: "500", height: "40px" }}
                   onClick={handleSubmit}
+                  loading={contractMutation.isPending}
                 >
                   Send
                 </Button>

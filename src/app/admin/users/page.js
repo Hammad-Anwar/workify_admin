@@ -1,8 +1,8 @@
 "use client";
 import React, { useState } from "react";
-import { Row, Button, Typography, Table, message, Flex } from "antd";
+import { Row, Button, Typography, Table, message, Input } from "antd";
 import { useRouter } from "next/navigation";
-import { AiTwotoneEdit, AiTwotoneDelete, AiOutlineRight } from "react-icons/ai";
+import { AiTwotoneDelete, AiOutlineRight } from "react-icons/ai";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import apiRequest from "@/context/apiRequest";
 import moment from "moment";
@@ -11,6 +11,8 @@ const Page = () => {
   const router = useRouter();
   const [pageSize, setPageSize] = useState(10);
   const [offset, setOffset] = useState(1);
+  const [searchText, setSearchText] = useState("");
+
   const userData = useQuery({
     queryKey: ["users"],
     queryFn: async () => {
@@ -25,6 +27,7 @@ const Page = () => {
       return response;
     },
   });
+
   const delUserMutation = useMutation({
     mutationFn: async (e) => {
       const response = await apiRequest(process.env.NEXT_PUBLIC_URL, {
@@ -43,10 +46,11 @@ const Page = () => {
       }
     },
   });
+
   const handleDelete = async (e) => {
-    console.log(e);
     await delUserMutation.mutate(e);
   };
+
   const columns = [
     {
       title: "User Name",
@@ -90,7 +94,7 @@ const Page = () => {
             backgroundColor: e.status === "unverified" ? "lightgrey" : "#cae2fc",
             textTransform: "capitalize",
             padding: 5,
-            borderRadius: 6
+            borderRadius: 6,
           }}
         >
           {e.status}
@@ -110,14 +114,6 @@ const Page = () => {
       render: (e) =>
         e.role.name === "admin" ? null : (
           <div>
-            {/* <Button
-              htmlType="button"
-              style={{ marginLeft: 5 }}
-              type="dashed"
-              icon={<AiTwotoneEdit style={{ paddingBottom: 4 }} size={28} />}
-              size="large"
-            /> */}
-
             <Button
               htmlType="button"
               style={{ marginLeft: 5 }}
@@ -146,42 +142,42 @@ const Page = () => {
         ),
     },
   ];
+
+  const filteredData = userData.data?.data?.filter((user) =>
+    user.user_name.toLowerCase().includes(searchText.toLowerCase())
+  );
+
   return (
     <div>
-      <Row
-        justify="space-between"
-        align="middle"
-        style={{ marginBlock: "3rem" }}
-      >
+      <Row justify="space-between" align="middle" style={{ marginBlock: "3rem" }}>
         <Typography.Title style={{ marginBottom: 0 }}>
           Manage Users
         </Typography.Title>
 
-        <Button
-          size="large"
-          type="primary"
-          onClick={() => router.push("/admin/users/add-user")}
-        >
+        <Button size="large" type="primary" onClick={() => router.push("/admin/users/add-user")}>
           Add New User
         </Button>
+      </Row>
+      <Row style={{ marginBottom: "1rem" }}>
+        <Input
+          placeholder="Search by User Name"
+          value={searchText}
+          size="large"
+          onChange={(e) => setSearchText(e.target.value)}
+          style={{ width: 300 }}
+        />
       </Row>
       <Row>
         <Table
           style={{ width: "100%" }}
           columns={columns}
-          dataSource={userData?.data?.data}
+          dataSource={filteredData}
           size="middle"
           scroll={{ x: true }}
           loading={userData.isLoading}
-          // pagination={{
-          //   current: offset,
-          //   pageSize: pageSize,
-          //   position: ["bottomRight"],
-          //   total: 1,
-          //   showSizeChanger: false,
-          // }}
           onChange={(e) => {
-            setPageSize(e.pageSize), setOffset(e.current);
+            setPageSize(e.pageSize);
+            setOffset(e.current);
           }}
         />
       </Row>
