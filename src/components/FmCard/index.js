@@ -13,7 +13,7 @@ import {
 const FmCard = ({ data, form }) => {
   return data.question_type.label === "Short" ? (
     <Card sx={{ minWidth: 275 }}>
-      <Typography.Title level={3} style={{ margin: 0 }}>
+      <Typography.Title level={4} style={{ margin: 0 }}>
         {data?.question}
         {data.required === true ? (
           <span style={{ color: "red", fontSize: "20px" }}>*</span>
@@ -41,7 +41,7 @@ const FmCard = ({ data, form }) => {
     </Card>
   ) : data.question_type.label === "Long" ? (
     <Card sx={{ minWidth: 275 }}>
-      <Typography.Title level={3} style={{ margin: 0 }}>
+      <Typography.Title level={4} style={{ margin: 0 }}>
         {data?.question}
         {data.required === true ? (
           <span style={{ color: "red", fontSize: "20px" }}>*</span>
@@ -69,7 +69,7 @@ const FmCard = ({ data, form }) => {
     </Card>
   ) : data.question_type.label === "Check" ? (
     <Card sx={{ minWidth: 275 }}>
-      <Typography.Title level={3} style={{ margin: 0 }}>
+      <Typography.Title level={4} style={{ margin: 0 }}>
         {data?.question}
         {data.required === true ? (
           <span style={{ color: "red", fontSize: "20px" }}>*</span>
@@ -105,7 +105,7 @@ const FmCard = ({ data, form }) => {
     </Card>
   ) : data.question_type.label === "Radio" ? (
     <Card sx={{ minWidth: 275 }}>
-      <Typography.Title level={3} style={{ margin: 0 }}>
+      <Typography.Title level={4} style={{ margin: 0 }}>
         {data?.question}
         {data.required === true ? (
           <span style={{ color: "red", fontSize: "20px" }}>*</span>
@@ -141,7 +141,7 @@ const FmCard = ({ data, form }) => {
     </Card>
   ) : data.question_type.label === "Dropdown" ? (
     <Card sx={{ minWidth: 275 }}>
-      <Typography.Title level={3} style={{ margin: 0 }}>
+      <Typography.Title level={4} style={{ margin: 0 }}>
         {data?.question}
         {data.required === true ? (
           <span style={{ color: "red", fontSize: "20px" }}>*</span>

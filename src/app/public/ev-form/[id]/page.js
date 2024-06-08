@@ -35,7 +35,7 @@ export default function Home() {
   const publicFormData = useQuery({
     queryKey: ["publicForm", id],
     queryFn: async () => {
-      const response = await apiRequest(process.env.NEXT_PUBLIC_URL, {
+      const response = await apiRequest(process.env.NEXT_PUBLIC_IP_URL, {
         method: "get",
         url: `form?id=${id}`,
       });
@@ -47,7 +47,7 @@ export default function Home() {
 
   const publicFormMutation = useMutation({
     mutationFn: async (data) => {
-      const response = await apiRequest(process.env.NEXT_PUBLIC_URL, {
+      const response = await apiRequest(process.env.NEXT_PUBLIC_IP_URL, {
         method: "post",
         url: `response`,
         data,
@@ -82,6 +82,7 @@ export default function Home() {
 
   return (
     <div className={styles.container}>
+
       {publicFormData?.data?.data?.live === false ||
       publicFormData?.data?.data === null ? (
         <Flex justify="center" align="center">

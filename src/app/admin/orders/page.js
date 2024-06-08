@@ -51,7 +51,7 @@ const Page = () => {
     mutationFn: async (e) => {
       const response = await apiRequest(process.env.NEXT_PUBLIC_URL, {
         method: "put",
-        url: `updateContractStatus`,
+        url: `updateCancelContractStatus`,
         data: e,
       });
 
@@ -244,15 +244,17 @@ const Page = () => {
             }}
             type="dashed"
             size="large"
-            onClick={() =>
-              handleCancelStatus({
-                id: e.contract_id,
-                status:
-                  e.contract_status === "cancel request"
-                    ? "order cancel"
-                    : "cancel request",
-              })
-            }
+            onClick={() => {
+              e.contract_status === "cancel request"
+                ? handleCancelStatus({
+                    id: e.contract_id,
+                    status:
+                      e.contract_status === "cancel request"
+                        ? "order cancel"
+                        : "cancel request",
+                  })
+                : null;
+            }}
           >
             {e.contract_status}
           </Button>
